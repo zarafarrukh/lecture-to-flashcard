@@ -16,6 +16,7 @@ Click the badge below to open the complete, runnable notebook directly in Google
 3. Go to **Runtime > Run all**.
 4. Scroll to the bottom of the notebook and click the public Gradio URL (e.g., `https://xxxx.gradio.live`) to open the web interface.
 
+**Need a file to test with?** Download `audio_test.m4a` from the `assets` folder in this repository to test the audio transcription pipeline!
 ---
 
 ### Option 2: Local Deployment (Requires >10GB VRAM)
