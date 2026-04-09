@@ -1,0 +1,9 @@
+openai-whisper
+transformers
+torch
+gradio
+sentencepiece
+accelerate
+pymupdf
+sentence-transformers
+scikit-learn
