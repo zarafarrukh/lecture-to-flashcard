@@ -34,6 +34,8 @@ If you possess a dedicated GPU and wish to run the modularized software architec
 * **Video Presentation:** [Insert YouTube Link Here]
 * **Slide Deck:** Located in the repository as `Flashforward_presentation.pdf`
 
+<img src="assets/FlashForward_UI.png" alt="FlashForward UI Screenshot" width="70%">
+
 ---
 
 ## 🧠 Problem Formulation
