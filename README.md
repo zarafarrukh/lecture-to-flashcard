@@ -8,7 +8,7 @@ Due to the VRAM requirements of the multi-model pipeline, the recommended way to
 ### Option 1: One-Click Colab Deployment (Recommended)
 Click the badge below to open the complete, runnable notebook directly in Google Colab. 
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://drive.google.com/file/d/1EfYgCf-qw_1jFJnR6109hgbJ5i70PwUH/view?usp=sharing)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://drive.google.com/file/d/1GoB-AXrEd9Y_PZ4Jyh0I8UjmlakSBnrm/view?usp=sharing)
 
 **Colab Instructions:**
 1. Click the badge above.
@@ -88,3 +88,4 @@ Instead of just feeding vectors *to* the LLM, the system uses vectors to evaluat
 * Radford, A., et al. (2022). *Robust Speech Recognition via Large-Scale Weak Supervision*. OpenAI.
 * Abdin, M., et al. (2024). *Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone*. Microsoft.
 * Reimers, N., & Gurevych, I. (2019). *Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks*.
+* Wozniak, P.A. (1990). *SuperMemo 2 Algorithm. Proceedings of the International Conference on Cognitive Technology*.
