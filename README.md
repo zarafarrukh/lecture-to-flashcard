@@ -1,28 +1,28 @@
-# ⚡ FlashForward: End-to-End Lecture-to-Study-Guide AI
-Upload lecture audio or PDF notes → get instant study flashcards and multiple-choice quizzes. Powered by Whisper, SBERT, and Phi-3.
+# ⚡ FlashForward: Multimodal Neural Learning Pipeline
+Upload lecture audio or PDF notes → get algorithmic flashcards, RAG tutor chat, and a semantic Feynman Evaluator. Powered by Whisper, SBERT, and Phi-3.
 
-## 🚀 Setup Instructions & Running the Application
+## 🚀 Setup Instructions
 
-Due to the VRAM requirements of the Phi-3 LLM and OpenAI Whisper, the recommended way to evaluate this application is via Google Colab. 
+Due to the VRAM requirements of the multi-model pipeline, the recommended way to run this application is via Google Colab. 
 
 ### Option 1: One-Click Colab Deployment (Recommended)
 Click the badge below to open the complete, runnable notebook directly in Google Colab. 
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1XauQ79AAmNsZWe4Hs6xDwG5GDXyy81Fn?usp=sharing)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://drive.google.com/file/d/1EfYgCf-qw_1jFJnR6109hgbJ5i70PwUH/view?usp=sharing)
 
 **Colab Instructions:**
 1. Click the badge above.
 2. In Colab, go to **Runtime > Change runtime type** and ensure the Hardware Accelerator is set to **T4 GPU**.
-3. Go to **Runtime > Run all**.
+3. Select **Run all**.
 4. Scroll to the bottom of the notebook and click the public Gradio URL (e.g., `https://xxxx.gradio.live`) to open the web interface.
 
-**Need a file to test with?** Download `audio_test.m4a` from the `assets` folder in this repository to test the audio transcription pipeline!
+**Need a file to test with?** Download `audio_test.m4a` or `lecture_notes_test.pdf` from `assets` to evaluate the application's multimodal capabilities.
 
 ---
 
 ### Option 2: Local Deployment (Requires >10GB VRAM)
 If you possess a dedicated GPU and wish to run the modularized software architecture locally:
-1. Clone this repository: `git clone https://github.com/YOUR_USERNAME/FlashForward.git`
+1. Clone this repository: `git clone https://github.com/zarafarrukh/FlashForward.git`
 2. Navigate to the `FlashForward` directory.
 3. Install dependencies: `pip install -r requirements.txt`
 4. Run the application: `python src/app.py`
@@ -34,48 +34,53 @@ If you possess a dedicated GPU and wish to run the modularized software architec
 * **Video Presentation:** [Insert YouTube Link Here]
 * **Slide Deck:** Located in the repository as `presentation.pdf`
 
-![FlashForward UI Screenshot](assets/screenshot1.png) *(Note: Create an `assets` folder and place a screenshot of your Gradio app here)*
+![FlashForward UI Screenshot](assets/FlashForward_UI.png)
 
 ---
 
 ## 🧠 Problem Formulation
-Extracting structured pedagogical value (like flashcards and quizzes) from raw lecture audio is a highly complex task that traditional computing methods struggle to solve:
-* **The Traditional Challenge:** Older speech-to-text approaches (like Hidden Markov Models) fail to accurately transcribe noisy lecture environments or handle varied speaker accents. Furthermore, traditional NLP relies on rigid rule-based parsing, which completely lacks the semantic understanding required to distinguish between passing remarks and core academic concepts. 
-* **The Neural Approach:** FlashForward solves this by utilizing a multi-stage Transformer-based neural pipeline. It uses an encoder-decoder architecture to extract text from noisy audio, and a large language model (LLM) utilizing self-attention mechanisms to "understand" the text contextually, enabling the zero-shot generation of accurate, formatting-compliant study materials.
+Extracting structured pedagogical value from raw lecture audio is a highly complex task that traditional computing methods struggle to solve:
+* **The Traditional Challenge:** Older speech-to-text approaches fail on noisy audio and jargon. Furthermore, traditional NLP (like TF-IDF) relies on rigid keyword parsing and completely lacks the semantic understanding required to evaluate a student's knowledge or answer contextual questions. Finally, standard study tools cannot bridge the gap between acoustic data and semantic text without losing temporal context.
+* **The Neural Approach:** FlashForward solves this by utilizing a multimodal neural pipeline. It uses an encoder-decoder Transformer to extract text and acoustic timestamps. It then projects that text into a dense vector space using a Siamese BERT network, allowing the system to mathematically compute the semantic similarity of concepts (for RAG retrieval and student evaluation) before synthesizing educational artifacts using a quantized Causal Large Language Model.
 
 ---
 
-## ⚙️ Neural Network Components
+## ⚙️ Neural Network Components & Theoretical Design
 
-This application integrates three distinct pre-trained neural network architectures:
+This application integrates three distinct pre-trained neural network architectures running simultaneously. **To prevent VRAM overflow on the 16GB T4 GPU, the LLM is loaded using 4-bit NormalFloat (nf4) quantization.**
 
-### 1. Audio Transcription: OpenAI Whisper (`base`)
+### 1. Acoustic-to-Text: OpenAI Whisper (`base`)
 * **Architecture:** Sequence-to-sequence Encoder-Decoder Transformer. 
-* **Training Data:** Pre-trained on 680,000 hours of labeled, multilingual, and multitask supervised data collected from the web.
-* **Implementation:** The model processes log-Mel spectrograms extracted from the audio file and autoregressively generates text transcripts.
+* **Function:** Maps audio spectrograms to text tokens while calculating temporal alignment (timestamps) for cross-modal RAG.
+* **Weights:** Pretrained by OpenAI on 680,000 hours of multilingual supervised data.
 
-### 2. Generative Extraction: Microsoft Phi-3 (`mini-4k-instruct`)
-* **Architecture:** Decoder-only Transformer LLM (3.8 Billion parameters). Chosen specifically for its high reasoning capabilities within an embedded/limited resource environment (fitting inside a 16GB VRAM Colab instance).
-* **Training Data:** Pre-trained on a "Data Optimal" mix of heavily filtered, high-quality web data and synthetically generated textbook data.
-* **Implementation:** We utilize the pre-trained weights without fine-tuning. Instead, we use strict zero-shot system prompting to enforce the generation of flashcards and MCQs. 
+### 2. Semantic Embedding: Sentence-Transformers (`all-MiniLM-L6-v2`)
+* **Architecture:** A Siamese neural network utilizing a 6-layer MiniLM transformer. 
+* **Function:** Maps sentences into a 384-dimensional dense vector space. 
+* **Weights:** Pretrained on a 1B+ sentence corpus. No fine-tuning was required.
 
-### 3. Concept Clustering: Sentence-Transformers (`all-MiniLM-L6-v2`)
-* **Architecture:** BERT-based model designed to derive semantically meaningful sentence embeddings.
-* **Implementation:** Maps the generated text into a high-dimensional vector space where k-means clustering is applied to isolate unique key concepts.
+### 3. Generative Synthesis: Microsoft Phi-3 (`mini-4k-instruct`)
+* **Architecture:** 3.8 Billion parameter dense decoder-only Transformer. 
+* **Function:** Performs contextual reasoning and structured output generation (Flashcards, MCQs, Chat) based on retrieved vector context.
+* **Weights:** Pretrained on heavily filtered web data and synthetic textbook data.
 
 ---
 
-## 🏗️ End-to-End Application Pipeline
+## 🏗️ End-to-End Application Pipeline & AI Integration
 
-The software architecture is modularized into three main components (`app.py`, `transcription.py`, `generation.py`) to separate the UI interface from the neural computation logic. 
+The software architecture deeply integrates frontend UI logic with backend tensor operations to create a pedagogical feedback loop.
 
-**Data & Tensor Flow:**
-1. **Input Interface (Gradio):** The user uploads a `.m4a` / `.mp4` file or a PDF document via the web UI.
-2. **Audio to Tensor Encoding:** The audio waveform is converted into a log-Mel spectrogram tensor. 
-3. **Transcription:** The Whisper encoder processes the spectrogram tensor, passing the hidden states to the decoder, which outputs a plain-text string transcript.
-4. **Text to Tensor Encoding:** The transcript (along with combined PDF text if provided) is wrapped in an instruction prompt and tokenized into `input_ids` (PyTorch tensors) and an `attention_mask`.
-5. **LLM Generation:** The tokenized tensors are processed by Phi-3's self-attention layers on the GPU. The predicted logits are decoded back into raw text representing the flashcards and quizzes.
-6. **Output Interface:** Gradio receives the strings and renders them in distinct Markdown-supported UI tabs.
+**1. Data Extraction & Tensor Flow:**
+The audio waveform is converted into a log-Mel spectrogram tensor. Whisper processes the tensor, outputting text strings and exact acoustic timestamps.
+
+**2. Vector-Space Difficulty Scoring:**
+Generated flashcards are evaluated by the AI itself. The Question and Answer are encoded into tensors by SBERT. The application calculates the **Cosine Similarity** between them. Mathematically distant concepts are automatically flagged as "Hard" in the UI and wired into our SuperMemo-2 JavaScript spaced-repetition algorithm.
+
+**3. Cross-Modal RAG Chat (Acoustic-Semantic Grounding):**
+Instead of stuffing the LLM context window, we utilize Retrieval-Augmented Generation. When a user asks a question, SBERT encodes the query into a vector, runs a Cosine Similarity search against the lecture matrix, and retrieves the top 3 sentences. Because we preserved Whisper's temporal metadata, the AI cites the exact acoustic timestamp (e.g., `[12:04 - 12:15]`) in its answer.
+
+**4. The "Feynman" Evaluator (Reverse RAG):**
+Instead of just feeding vectors *to* the LLM, the system uses vectors to evaluate the *user*. The student types an explanation of a concept. SBERT projects their text into vector space and calculates the Cosine Distance against the professor's lecture matrix. Based on the mathematical score, Phi-3 is prompted to either praise the student or correct their specific misunderstandings.
 
 ---
 
