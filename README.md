@@ -32,9 +32,7 @@ If you possess a dedicated GPU and wish to run the modularized software architec
 
 ## 🎥 Project Demonstration
 * **Video Presentation:** [Insert YouTube Link Here]
-* **Slide Deck:** Located in the repository as `presentation.pdf`
-
-![FlashForward UI Screenshot](assets/FlashForward_UI.png)
+* **Slide Deck:** Located in the repository as `Flashforward_presentation.pdf`
 
 ---
 
