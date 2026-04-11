@@ -25,7 +25,10 @@ Click the badge below to open the complete, runnable notebook directly in Google
 * **Video Presentation:** [Insert YouTube Link Here]
 * **Slide Deck:** Located in the repository as `Flashforward_presentation.pdf`
 
-<video src="assets/demo_run.mp4" controls width="80%"></video>
+## YouTube Video Snippet:
+<a href="https://youtu.be/9F4J6opTmnM">
+  <img src="assets/FlashForward_UI.png" width="60%">
+</a>
 
 ---
 
