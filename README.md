@@ -12,9 +12,10 @@ Click the badge below to open the complete, runnable notebook directly in Google
 
 **Colab Instructions:**
 1. Click the badge above.
-2. In Colab, go to **Runtime > Change runtime type** and ensure the Hardware Accelerator is set to **T4 GPU**.
-3. Select **Run all**.
-4. Scroll to the bottom of the notebook and click the public Gradio URL (e.g., `https://xxxx.gradio.live`) to open the web interface.
+2. Select "Open with Google Colaboratory."
+3. In Colab, go to **Runtime > Change runtime type** and ensure the Hardware Accelerator is set to **T4 GPU**.
+4. Select **Run all**.
+5. Scroll to the bottom of the notebook and click the public Gradio URL (e.g., `https://xxxx.gradio.live`) to open the web interface.
 
 **Need a file to test with?** Download `audio_test.m4a` or `lecture_notes_test.pdf` from `assets` to evaluate the application's multimodal capabilities.
 
