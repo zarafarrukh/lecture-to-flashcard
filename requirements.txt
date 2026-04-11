@@ -4,6 +4,7 @@ torch
 gradio
 sentencepiece
 accelerate
+bitsandbytes
 pymupdf
 sentence-transformers
 scikit-learn

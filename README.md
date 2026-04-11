@@ -5,7 +5,7 @@ Upload lecture audio or PDF notes → get algorithmic flashcards, RAG tutor chat
 
 Due to the VRAM requirements of the multi-model pipeline, the recommended way to run this application is via Google Colab. 
 
-### Option 1: One-Click Colab Deployment (Recommended)
+### One-Click Colab Deployment
 Click the badge below to open the complete, runnable notebook directly in Google Colab. 
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://drive.google.com/file/d/1GoB-AXrEd9Y_PZ4Jyh0I8UjmlakSBnrm/view?usp=sharing)
@@ -17,16 +17,6 @@ Click the badge below to open the complete, runnable notebook directly in Google
 4. Scroll to the bottom of the notebook and click the public Gradio URL (e.g., `https://xxxx.gradio.live`) to open the web interface.
 
 **Need a file to test with?** Download `audio_test.m4a` or `lecture_notes_test.pdf` from `assets` to evaluate the application's multimodal capabilities.
-
----
-
-### Option 2: Local Deployment (Requires >10GB VRAM)
-If you possess a dedicated GPU and wish to run the modularized software architecture locally:
-1. Clone this repository: `git clone https://github.com/zarafarrukh/FlashForward.git`
-2. Navigate to the `FlashForward` directory.
-3. Install dependencies: `pip install -r requirements.txt`
-4. Run the application: `python src/app.py`
-5. Access the UI at `http://127.0.0.1:7860`
 
 ---
 
