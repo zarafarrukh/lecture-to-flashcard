@@ -8,14 +8,13 @@ Due to the VRAM requirements of the multi-model pipeline, the recommended way to
 ### One-Click Colab Deployment
 Click the badge below to open the complete, runnable notebook directly in Google Colab. 
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://drive.google.com/file/d/1GoB-AXrEd9Y_PZ4Jyh0I8UjmlakSBnrm/view?usp=sharing)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/16y6QMZoLVOpl6GnwuCgy6IrCGuEy94oX?usp=sharing)
 
 **Colab Instructions:**
 1. Click the badge above.
-2. Select "Open with Google Colaboratory" (or download the .ipynb file for local use).
-3. In Colab, go to **Runtime > Change runtime type** and ensure the Hardware Accelerator is set to **T4 GPU**.
-4. Select **Run all**.
-5. Scroll to the bottom of the notebook and click the public Gradio URL (e.g., `https://xxxx.gradio.live`) to open the web interface.
+2. In Colab, go to **Runtime > Change runtime type** and ensure the Hardware Accelerator is set to **T4 GPU**.
+3. Select **Run all**.
+4. Scroll to the bottom of the notebook and click the public Gradio URL (e.g., `https://xxxx.gradio.live`) to open the web interface.
 
 **Need a file to test with?** Download `audio_test.m4a` or `lecture_notes_test.pdf` from `assets` to evaluate the application's multimodal capabilities.
 
