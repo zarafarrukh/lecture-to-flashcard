@@ -12,7 +12,7 @@ Click the badge below to open the complete, runnable notebook directly in Google
 
 **Colab Instructions:**
 1. Click the badge above.
-2. Select "Open with Google Colaboratory."
+2. Select "Open with Google Colaboratory" (or download the .ipynb file for local use).
 3. In Colab, go to **Runtime > Change runtime type** and ensure the Hardware Accelerator is set to **T4 GPU**.
 4. Select **Run all**.
 5. Scroll to the bottom of the notebook and click the public Gradio URL (e.g., `https://xxxx.gradio.live`) to open the web interface.
