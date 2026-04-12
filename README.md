@@ -24,12 +24,6 @@ Click the badge below to open the complete, runnable notebook directly in Google
 ## 🎥 Project Demonstration
 * **Video Presentation:** [Insert YouTube Link Here]
 * **Slide Deck:** Located in the repository as `Flashforward_presentation.pdf`
-
-## YouTube Video Snippet:
-<a href="https://youtu.be/9F4J6opTmnM">
-  <img src="assets/FlashForward_UI.png" width="60%">
-</a>
-
 ---
 
 ## 🧠 Problem Formulation
